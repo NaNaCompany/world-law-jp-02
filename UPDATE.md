@@ -57,3 +57,11 @@
 - Independent source projection verified 57,069 retained text leaves, source-node order, parents and attributes. Omitted 54 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
 - All 718 HTML pages, 718 sitemap routes and 8,624 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
 - Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+<!-- world-law-jp-20261114-batch8:source-verified -->
+## 2026-12-13 — 100 additional Japanese law snapshots
+
+- Official Act inventory freshly observed 2026-12-13T02:55:51.623099+00:00. Added 100 previously unrepresented law IDs. JP02 now holds 814 editions: 804 newly covered laws and 10 newer editions. Existing 714 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 59,366 retained text leaves, source-node order, parents and attributes. Omitted 67 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 818 HTML pages, 818 sitemap routes and 9,824 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
