@@ -4,14 +4,14 @@
   "publicBase": "https://nanalab.kr/world-law-jp-02/",
   "fullSplitComplete": false,
   "complete": false,
-  "scopeAsOf": "2026-12-13T02:55:51.623099+00:00",
+  "scopeAsOf": "2026-12-13T03:01:48.544235+00:00",
   "counts": {
-    "localLawDocuments": 814,
+    "localLawDocuments": 1064,
     "localNavigationPages": 4,
-    "localCanonicalPages": 818,
+    "localCanonicalPages": 1068,
     "localRedirectPages": 0,
-    "localHtmlPages": 818,
-    "newlyCoveredLawIDs": 804,
+    "localHtmlPages": 1068,
+    "newlyCoveredLawIDs": 1054,
     "additionalNewerEditions": 10
   },
   "interfaceLanguages": [
@@ -23,7 +23,7 @@
   "sitemap": "sitemap.xml",
   "observationScope": {
     "earliest": "2026-11-11T01:51:36.172244+00:00",
-    "latest": "2026-12-13T02:55:51.623099+00:00",
+    "latest": "2026-12-13T03:01:48.544235+00:00",
     "observations": [
       "2026-11-11T01:51:36.172244+00:00",
       "2026-11-11T02:53:12.314745+00:00",
@@ -35,7 +35,8 @@
       "2026-11-14T06:32:46.700326+00:00",
       "2026-11-14T06:46:06.923687+00:00",
       "2026-12-13T02:47:18.849781+00:00",
-      "2026-12-13T02:55:51.623099+00:00"
+      "2026-12-13T02:55:51.623099+00:00",
+      "2026-12-13T03:01:48.544235+00:00"
     ],
     "meaning": "Per-document dated API metadata observations; no certification of current legal force."
   }
