@@ -52,9 +52,16 @@ assert len(pages)==len(documents)+4
 private_checks=0
 if len(sys.argv)==2:
     task=Path(sys.argv[1]).resolve();accepted=load(task/'accepted-batch.json')
+    selected_type=load(task/'selection.json').get('officialLawType')
+    receipt_map={r['revisionIdentifier']:r for r in load(task/'source-receipts.json')['documents']} if selected_type else {}
     spec=importlib.util.spec_from_file_location('batch_renderer',ROOT/'scripts/append-verified-batch.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     for d in accepted['documents']:
         raw=(task/('source-'+d['revisionIdentifier']+'.json')).read_bytes();source=json.loads(raw.decode('utf-8'));assert sha(raw)==d['sourceSha256']
+        if selected_type:
+            assert d['officialLawType']==source['law_info']['law_type']==source['revision_info']['law_type']==selected_type
+            assert d['kind']=={'Act':'act','CabinetOrder':'cabinet-order'}[selected_type]
+            receipt=receipt_map[d['revisionIdentifier']]
+            assert d['retrievedAt']==receipt['retrievedAt'] and d['sourceSha256']==receipt['sha256']
         text=(ROOT/d['localPath']).read_text(encoding='utf-8');assert sha(text.encode())==d['htmlSha256']
         article=re.search(r'<article\b[^>]*>(.*?)</article>',text,re.S).group(1)
         module.verify_projection(source['law_full_text'],article)
