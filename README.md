@@ -1,6 +1,6 @@
 # JP02 legislative snapshots
 
-Partial original-language collection: 1803 editions, including 1764 newly covered laws and 39 additional newer editions. Earlier editions are retained. Each page preserves its dated source metadata. Not a complete national corpus, complete source reproduction, translation or certification of legal force. Figures, tables and formulas are omitted with source-location notices.
+Partial original-language collection: 2303 editions, including 2264 newly covered laws and 39 additional newer editions. Earlier editions are retained. Each page preserves its dated source metadata. Not a complete national corpus, complete source reproduction, translation or certification of legal force. Figures, tables and formulas are omitted with source-location notices.
 
 ## Append validated batches
 

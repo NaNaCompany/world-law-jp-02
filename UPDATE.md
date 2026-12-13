@@ -102,3 +102,11 @@
 - Independent source projection verified 104,722 retained text leaves, source-node order, parents and attributes. Omitted 767 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
 - All 1807 HTML pages, 1807 sitemap routes and 21,704 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
 - Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+<!-- world-law-jp-20261213-cabinet-batch2:source-verified -->
+## 2026-12-13 — 500 additional Japanese law snapshots
+
+- Official CabinetOrder inventory freshly observed 2026-12-13T03:47:32.994142+00:00. Added 500 previously unrepresented law IDs. JP02 now holds 2303 editions: 2264 newly covered laws and 39 newer editions. Existing 1803 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 257,478 retained text leaves, source-node order, parents and attributes. Omitted 1289 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 2307 HTML pages, 2307 sitemap routes and 27,704 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
