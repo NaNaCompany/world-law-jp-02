@@ -49,3 +49,11 @@
 - Rechecked the 100 pending law IDs against the official Act inventory as of 2026-12-13 (2,168 rows). 99 revision IDs still match. Law 402AC1000000049 now has revision 402AC1000000049_20261118_508AC1000000081; this batch retains its separately dated November snapshot, not the newer text.
 - Original source retrieval dates and November inventory observations remain unchanged. The newer revision will be collected as a separate linked edition; no old edition is replaced. Current API metadata comparison does not certify legal force.
 - Rechecked Copyright Act Article 13 through the official API. Reproduction remains limited to statutory wording, with source and processing notices; tables, formulas, figures, government logos and third-party editorial material are excluded.
+
+<!-- world-law-jp-20261114-batch7:source-verified -->
+## 2026-12-13 — 100 additional Japanese law snapshots
+
+- Official Act inventory freshly observed 2026-12-13T02:47:18.849781+00:00. Added 100 previously unrepresented law IDs. JP02 now holds 714 editions: 704 newly covered laws and 10 newer editions. Existing 614 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 57,069 retained text leaves, source-node order, parents and attributes. Omitted 54 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 718 HTML pages, 718 sitemap routes and 8,624 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
