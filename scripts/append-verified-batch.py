@@ -19,6 +19,11 @@ def sha(value):
     return hashlib.sha256(value if isinstance(value, bytes) else value.encode('utf-8')).hexdigest()
 def js(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+
+def comparable_title(value):
+    """Compare title metadata only; never normalize the statutory source tree."""
+    value=re.sub(r'<Rt>.*?</Rt>', '', value)
+    return value.replace('<Ruby>','').replace('</Ruby>','').strip(' \t\r\n')
 def load(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 def save(path, value):
@@ -115,9 +120,7 @@ def prepare(task):
         assert data['revision_info']['amendment_enforcement_date']==revision['amendment_enforcement_date']
         # Body API titles can encode official furigana; compare the base wording.
         body_title=data['revision_info']['law_title']
-        body_title=re.sub(r'<Rt>.*?</Rt>', '', body_title)
-        body_title=body_title.replace('<Ruby>','').replace('</Ruby>','')
-        assert body_title==revision['law_title'],'Official title mismatch beyond furigana markup'
+        assert comparable_title(body_title)==comparable_title(revision['law_title']),'Official title mismatch beyond furigana markup or outer ASCII whitespace'
         assert revision['amendment_enforcement_date']<=selection['japanDate']
         assert '\ufffd' not in raw.decode('utf-8')
         docid='jp-egov-'+rid.lower();path='world-laws/'+docid+'.html';url=BASE+path;official='https://laws.e-gov.go.jp/law/'+law_id
@@ -143,6 +146,7 @@ def prepare(task):
         scope='Selected from the dated e-Gov Act inventory as of '+selection['japanDate']+'; CurrentEnforced/None are API metadata, not independent legal-force certification.'
         reuse=['Scope limited to official legislative wording under Japanese Copyright Act Article13(1).','出典：e-Gov 法令検索（デジタル庁）。法令の公式JSONをもとに NaNa Law Library がテキスト表示へ加工。表・数式・図を省略した部分再現であり、政府作成の未加工原本ではありません。','Where applicable: e-Gov terms https://laws.e-gov.go.jp/terms and PDL1.0 https://www.digital.go.jp/resources/open_data/public_data_license_v1.0. Preserve source credit and disclosure of processing; no government endorsement is implied.','No government logos, site design, third-party commentary, images or linked external database content reproduced.']
         d={'id':docid,'country':'JP','countryNameKo':'일본','title':title,'documentLanguage':'ja','kind':'act','sourcePage':official,'publisher':'デジタル庁・e-Gov 法令検索','versionLabel':label+excerpt_notice,'retrievedAt':retrieved,'rights':'著作権法第十三条第一号：憲法その他の法令は同章の権利の目的とならない。Official legislative wording only; PDL1.0 where applicable.','rightsUrl':'https://laws.e-gov.go.jp/law/345AC0000000048','sourceSha256':sha(raw),'textSha256':sha(text),'extraction':'Official UTF-8 JSON, pinned revision. jp-text-structure-v3 retains exact text leaves, order, source-node parents and every source attribute. Tables, formulas and figures are omitted as entire subtrees at their source positions; adjacent titles/remarks remain. Source annotations are separated from statutory text. No legal-currentness or completeness certification.','completenessChecks':['Strict UTF-8; official law ID, revision ID, title and amendment effective date checked against separately fetched dated inventory.','Independent HTMLParser projection matches every retained leaf, parent, source attribute and outermost omission.','All original source leaves partitioned into retained text or explicitly omitted subtrees.','No rewriting, translation, source-structure correction or legal-force inference.'],'reuseConditions':reuse,'lawIdentifier':law_id,'revisionIdentifier':rid,'effectiveDate':revision['amendment_enforcement_date'],'effectiveDateMeaning':'Effective date of amendment for this revision, not necessarily original law commencement.','promulgationDate':info['promulgation_date'],'amendmentPromulgationDate':revision.get('amendment_promulgate_date'),'officialRevisionMetadataOrigin':selection['receipts'][0]['url'],'bodyRevisionMetadata':data['revision_info'],'bodyRevisionMetadataOrigin':source,'sourceData':source,'editionIntent':'new-law','editionScope':'current-at-check','scopeAsOf':selection['scopeAsOf'],'scopeDefinition':scope,'omissions':omissions,'officialSourceExcerpt':official_excerpt,'structuredRendering':rendering,'fragmentSha256':sha(fragment),'translation':False,'fullCountryCollection':False,'characters':len(text),'html':path,'localPath':path,'repository':'world-law-jp-02','canonicalUrl':url}
+        d['titleMetadataComparison']={'bodyTitle':body_title,'inventoryTitle':revision['law_title'],'comparison':'Official Ruby/Rt markup and outer ASCII whitespace ignored for metadata comparison only; original source tree and body metadata retained unchanged.','matched':True}
         metadata={'Law ID':law_id,'Revision ID':rid,'Revision amendment effective date':d['effectiveDate'],'Original promulgation date':d['promulgationDate'],'Amendment promulgation date':d['amendmentPromulgationDate'],'Retrieved at':retrieved,'Current revision observed at':selection['scopeAsOf'],'Edition scope':scope}
         article='<article lang="ja" data-source-sha256="'+d['sourceSha256']+'" data-text-sha256="'+d['textSha256']+'">'+fragment+'</article>'
         head=re.sub(r'<title>.*?</title>','<title>'+escape(title)+'</title>',prefix,count=1,flags=re.S)

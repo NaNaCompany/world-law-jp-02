@@ -73,3 +73,17 @@
 - Independent source projection verified 139,382 retained text leaves, source-node order, parents and attributes. Omitted 229 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
 - All 1068 HTML pages, 1068 sitemap routes and 12,824 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
 - Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+<!-- world-law-jp-20261114-batch10:source-verified -->
+## 2026-12-13 — 460 additional Japanese law snapshots
+
+- Official Act inventory freshly observed 2026-12-13T03:07:19.788534+00:00. Added 460 previously unrepresented law IDs. JP02 now holds 1524 editions: 1514 newly covered laws and 10 newer editions. Existing 1064 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 184,440 retained text leaves, source-node order, parents and attributes. Omitted 209 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 1528 HTML pages, 1528 sitemap routes and 18,344 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.
+
+## 2026-12-13 — Official title metadata whitespace
+
+- Law 428AC1000000033_20260715_508AC1000000054 has a leading newline in the official body API title metadata; its dated inventory title has none. All 460 source law/revision IDs and title comparisons were checked.
+- Title metadata comparison ignores official Ruby/Rt markup and outer ASCII whitespace only. Added text and internal whitespace differences remain rejected. Original source JSON, statutory source tree and raw body title metadata are retained; no statutory wording is normalized.
+- Each new document records both original title metadata values and the comparison rule. Independent source projection still verifies every retained leaf, parent, attribute and omission.
