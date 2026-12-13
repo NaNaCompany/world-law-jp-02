@@ -87,3 +87,10 @@
 - Law 428AC1000000033_20260715_508AC1000000054 has a leading newline in the official body API title metadata; its dated inventory title has none. All 460 source law/revision IDs and title comparisons were checked.
 - Title metadata comparison ignores official Ruby/Rt markup and outer ASCII whitespace only. Added text and internal whitespace differences remain rejected. Original source JSON, statutory source tree and raw body title metadata are retained; no statutory wording is normalized.
 - Each new document records both original title metadata values and the comparison rule. Independent source projection still verifies every retained leaf, parent, attribute and omission.
+<!-- world-law-jp-20261213-revisions:source-verified -->
+## 2026-12-13 — 29 additional Japanese law snapshots
+
+- Saved official Act inventory observed 2026-12-13T03:21:17.655588+00:00 reused after exact revision ID comparison. Actual body retrieval timestamps remain in source-receipts.json and the reviewed plan. Added 29 separately linked newer editions of already represented laws; no increase to distinct law IDs. Actual body retrieval timestamps retained. JP02 now holds 1553 editions: 1514 newly covered laws and 39 newer editions. Existing 1524 edition HTML files and per-document observation dates are unchanged.
+- Independent source projection verified 176,435 retained text leaves, source-node order, parents and attributes. Omitted 872 outermost table/formula/figure subtrees with exact position notices. Official-source excerpts are separately labelled. Revision IDs, amendment effective dates and source/text hashes retained; inventory/body type and status metadata agree.
+- All 1557 HTML pages, 1557 sitemap routes and 18,704 internal links checked. Existing four publisher integrations, GTM noscript, central book banner and local-preview guard placement preserved. Official legislative wording only, with source/reuse and processing notices.
+- Partial original-language text reproduction; not national completeness, independent legal-force certification, Google indexing, browser/device render QA or actual analytics/ad-delivery verification.

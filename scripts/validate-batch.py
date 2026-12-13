@@ -61,6 +61,16 @@ if len(sys.argv)==2:
         assert sha(article.encode())==d['fragmentSha256']
         assert 'data-nana-local-guard' in text and text.index('data-nana-local-guard')<text.index('src="https://')
         private_checks+=1
+    if accepted.get('editionIntent')=='newer-edition':
+        reviewed=module.reviewed_newer_editions(task,load(task/'selection.json'))
+        for d in accepted['documents']:
+            plan=reviewed[d['revisionIdentifier']]
+            expected=sorted(plan['preservedEditions'],key=lambda x:x['revisionIdentifier'].split('_')[1])
+            assert d['lineage']['preservedEditions']==expected
+            assert d['retrievedAt']==plan['retrievedAt'],'Actual source retrieval timestamp changed'
+            text=(ROOT/d['localPath']).read_text(encoding='utf-8')
+            assert 'Earlier recorded editions' in text and 'Newer recorded edition' in text
+            for old in expected:assert text.count('href="'+old['canonicalUrl']+'"')==1
     # Existing edition files must not appear in the tracked working-tree diff.
     import subprocess,os
     env=os.environ.copy();env['CLAUDE_CONFIG_DIR']=r'C:\Users\needl\.claude'
